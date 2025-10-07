@@ -1,0 +1,10 @@
+body {
+  display: flex;             /* Habilita o Flexbox */
+  flex-direction: column;    /* Coloca os itens (wrapper e footer) em coluna */
+  min-height: 100vh;         /* Garante que o body tenha pelo menos a altura da tela */
+  margin: 0;                 /* Remove margens padrão do body */
+}
+
+#wrapper {
+  flex-grow: 1; /* Faz o wrapper ocupar todo o espaço vertical restante */
+}

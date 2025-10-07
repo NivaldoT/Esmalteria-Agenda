@@ -1,6 +1,9 @@
 const express = require('express');
 const expressEjsLayouts = require('express-ejs-layouts');
-// const routerHome = require("./routes/homeRoute");
+const routerHome = require("./routes/homeRoute");
+const routerAdmin = require("./routes/adminRoute");
+const routerAgendamento = require("./routes/agendamentoRoute");
+
 // const routerUsuario = require("./routes/usuarioRoute");
 const server = express();
 
@@ -24,7 +27,10 @@ server.use(express.urlencoded({extended: true}));
 server.use(express.json());
 
 
-// server.use("/", routerHome);
+server.use("/", routerHome);
+server.use('/admin', routerAdmin);
+server.use('/agendamento', routerAgendamento);
+
 // server.use('/usuario',routerUsuario);
 
 server.listen(5000, function() {
