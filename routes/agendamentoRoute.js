@@ -4,6 +4,7 @@ const AgendamentoController = require('../controllers/agendamentoController');
 
 const agendamentoController = new AgendamentoController();
 router.get('/', agendamentoController.agendarView);
+router.post('/', agendamentoController.agendar);
 
 
 

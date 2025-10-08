@@ -1,31 +1,30 @@
+<script src="/js/admin.js"></script>
 <div class="container">
     <h1>Listagem de Horários Marcados</h1>
-    <a href="/agendamento" class="btn btn-primary">Agendar Horário</a>
-    <input type="date">
+    <a href="/agendamento" class="btn btn-primary mb-3">Agendar Horário</a>
+    <div class="form-floating mb-3">
+        <input type="date" class="form-control" placeholder=" " id="data">
+        <label for="data">Data:</label>
+    </div>
     <table class="table table-dark">
         <thead>
             <tr>
+                <th>Data</th>
                 <th>Horário</th>
                 <th>Nome</th>
-                <th>Serviço</th>
+                <th>Telefone</th>
+                <!-- <th>Serviço</th> -->
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td>dsadas</td>
-                <td>sadasd</td>
-                <td>sdads</td>
-            </tr>
-            <tr>
-                <td>dsadas</td>
-                <td>sadasd</td>
-                <td>sdads</td>
-            </tr>
-            <tr>
-                <td>dsadas</td>
-                <td>sadasd</td>
-                <td>sdads</td>
-            </tr>
+            <%for(let i=0; i<lista.length; i++){%>
+                <tr class="linha" data-data="<%=lista[i].data%>">
+                    <td><%=lista[i].data.getDate()+'/'+(lista[i].data.getMonth()+1)+'/'+lista[i].data.getFullYear()%></td>
+                    <td><%=lista[i].hora%></td>
+                    <td><%=lista[i].nome%></td>
+                    <td><%=lista[i].telefone%></td>
+                </tr>
+            <%}%>
         </tbody>
     </table>
 </div>

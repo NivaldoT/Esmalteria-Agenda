@@ -1,7 +1,11 @@
+const agendamentoModel = require('../models/agendamentoModel');
 class adminController{
     
-    adminView(req,res){
-        res.render('admin/admin');
+    async adminView(req,res){
+
+        let agendamento = new agendamentoModel();
+        let lista = await agendamento.listar()
+        res.render('admin/admin',{lista:lista});
     }   
 }
 

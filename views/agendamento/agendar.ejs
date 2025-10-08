@@ -22,25 +22,33 @@
                 <div class="form-floating mb-3">
                     <select name="hora" id="hora" class="form-control">
                         <option value="" selected disabled>Selecione...</option>
-                        <option value="0900">09:00</option>
-                        <option value="0930">09:30</option>
-                        <option value="1000">10:00</option>
-                        <option value="1030">10:30</option>
-                        <option value="1300">13:00</option>
-                        <option value="1330">13:30</option>
-                        <option value="1400">14:00</option>
-                        <option value="1430">14:30</option>
-                        <option value="1500">15:00</option>
-                        <option value="1530">15:30</option>
-                        <option value="1600">16:00</option>
-                        <option value="1630">16:30</option>
-                        <option value="1700">17:00</option>
-                        <option value="1730">17:30</option>
+                        <option value="09:00:00">09:00</option>
+                        <option value="09:30:00">09:30</option>
+                        <option value="10:00:00">10:00</option>
+                        <option value="10:30:00">10:30</option>
+                        <option value="13:00:00">13:00</option>
+                        <option value="13:30:00">13:30</option>
+                        <option value="14:00:00">14:00</option>
+                        <option value="14:30:00">14:30</option>
+                        <option value="15:00:00">15:00</option>
+                        <option value="15:30:00">15:30</option>
+                        <option value="16:00:00">16:00</option>
+                        <option value="16:30:00">16:30</option>
+                        <option value="17:00:00">17:00</option>
+                        <option value="17:30:00">17:30</option>
                     </select>
                     <label for="hora">Horário:</label>
                 </div>
             </div>
         </div>
-        <button class="btn btn-primary" id="agendar">Agendar</button>
+        <div class="row justify-content-start text-center">
+            <div class="col-3">
+                <button class="btn btn-primary" id="agendar">Agendar</button>
+            </div>
+            <div class="w-100 d-block d-sm-none"></div> 
+            <div class="col-6">
+                <div class="alert alert-danger" role="alert" id="msgErro" hidden></div>
+            </div>
+        </div>
     </form>
 </div>

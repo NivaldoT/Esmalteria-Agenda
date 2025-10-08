@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function(){
     const btn = document.getElementById('agendar');
+    const msgErro = document.getElementById('msgErro');
 
     const dataInput = document.getElementById('data');
     // console.log(dataInput.attributes)
@@ -38,6 +39,9 @@ document.addEventListener('DOMContentLoaded', function(){
             for(let i=0;i<vetVal.length;i++){
                 vetVal[i].style.borderColor = 'red';
             }
+            msgErro.hidden = false;
+            msgErro.innerHTML = 'Favor preencher os campos corretamente!';
+            msgErro.classList = 'alert alert-danger';
         }
         else{
             let obj = {
@@ -46,7 +50,7 @@ document.addEventListener('DOMContentLoaded', function(){
                 data: data.value,
                 hora: hora.value
             }
-            fetch('/agendar',{
+            fetch('/agendamento',{
                 method: 'POST',
                 headers: {
                     'Content-type': 'application/json'
@@ -57,7 +61,11 @@ document.addEventListener('DOMContentLoaded', function(){
                     return resposta.json(); //converte o corpo da resposta para json (gera uma nova promise)
                 })
                 .then(function(corpo) {//recebe o corpo em formato de obj genérico
-                    alert(corpo.msg);
+                    if(corpo.ok){
+                        msgErro.classList = 'alert alert-success';
+                        msgErro.innerHTML = corpo.msg;
+                        msgErro.hidden = false;
+                    }
                     nome.value='';
                     telefone.value ='';
                     data.value = '';
